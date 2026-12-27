@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Переключение светлой и тёмной темы через data-theme и meta color-scheme */
+/* Поддержка тёмной и светлой темы через data-theme и meta color-scheme */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
@@ -8,9 +8,9 @@
   --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
   --font-arabic: "Amiri", "Traditional Arabic", "Geeza Pro", serif;
 
-  /* Комфортный масштаб текста для режима чтения (управляется кнопками A- / A+) */
-  --reader-body: 0.96rem;
-  --reader-arabic: 1.45rem;
+  /* Адаптивные размеры шрифта: идеально читаемо на телефоне (360-430px) и на ПК */
+  --reader-body: clamp(0.93rem, 0.9rem + 0.18vw, 1rem);
+  --reader-arabic: clamp(1.24rem, 1.08rem + 0.8vw, 1.56rem);
 
   /* Высококонтрастные семантические токены Apple iOS HIG */
   --bg-page: light-dark(#f2f2f7, #0a0b0f);
@@ -28,10 +28,6 @@
 
   --accent-gold: light-dark(#8f6110, #e5be63);
   --accent-gold-bg: light-dark(rgba(170, 120, 28, 0.11), rgba(229, 190, 99, 0.13));
-  --accent-emerald: light-dark(#0c6e4b, #34d399);
-  --accent-red: light-dark(#b91c1c, #ff6b6b);
-  --accent-amber: light-dark(#9a3412, #fbbf24);
-  --accent-blue: light-dark(#0066cc, #60a5fa);
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
@@ -41,23 +37,13 @@
   }
 }
 
-/* Увеличенный и максимальный режимы чтения в духе Apple Books */
-:root[data-font-size="large"] {
-  --reader-body: 1.07rem;
-  --reader-arabic: 1.7rem;
-}
-
-:root[data-font-size="xl"] {
-  --reader-body: 1.18rem;
-  --reader-arabic: 1.95rem;
-}
-
 html {
   font-family: var(--font-apple);
   background-color: var(--bg-page);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
 
@@ -66,7 +52,7 @@ body {
   min-height: 100dvh;
   background-color: var(--bg-page);
   color: var(--text-primary);
-  padding-bottom: env(safe-area-inset-bottom);
+  overflow-x: clip;
 }
 
 /* Мягкое атмосферное свечение фона */
@@ -91,23 +77,23 @@ body {
   border-color: var(--border-hairline);
 }
 
-/* Комфортный текст для чтения длинных разборов */
+/* Комфортный текст для чтения на телефоне и ПК */
 .reader-prose {
   font-size: var(--reader-body);
-  line-height: 1.75;
+  line-height: 1.72;
 }
 
-/* Арабский текст Корана и хадисов с идеальным межстрочным интервалом для огласовок */
+/* Арабский текст Корана и хадисов с комфортным межстрочным интервалом для огласовок */
 .arabic-text {
   font-family: var(--font-arabic);
   direction: rtl;
   text-align: right;
   font-size: var(--reader-arabic);
-  line-height: 2.25;
+  line-height: 2.15;
   letter-spacing: 0;
 }
 
-/* Подсветка карточки при быстром переходе из оглавления или таблицы */
+/* Подсветка карточки при переходе из бокового оглавления */
 @keyframes gold-pulse {
   0% {
     box-shadow: 0 0 0 0 rgba(229, 190, 99, 0.45);
@@ -123,130 +109,4 @@ body {
 .case-highlight {
   border-color: var(--accent-gold) !important;
   animation: gold-pulse 1.4s ease-out;
-}
-
-/* Нативный модальный диалог (Modern Web Guidance) */
-dialog.ios-dialog {
-  margin: auto;
-  padding: 0;
-  border: 1px solid var(--border-hairline);
-  border-radius: 28px;
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  max-width: min(760px, calc(100vw - 24px));
-  max-height: min(88dvh, 900px);
-  width: 100%;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48);
-}
-
-dialog.ios-dialog:modal {
-  overscroll-behavior: contain;
-}
-
-dialog.ios-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Индикатор активной вкладки (не только цветом, WCAG 1.4.1) */
-[role="tab"][aria-selected="true"] {
-  position: relative;
-}
-[role="tab"][aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 2px;
-  border-block-end: 2px solid var(--accent-gold);
-  border-radius: 999px;
-}
-
-/* Адаптивная семантическая таблица с container queries (Modern Web Guidance) */
-.responsive-table-wrap {
-  overflow-x: auto;
-  max-inline-size: 100%;
-  container-type: inline-size;
-  border-radius: 24px;
-  border: 1px solid var(--border-hairline);
-  background-color: var(--bg-card);
-}
-
-.responsive-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  text-align: left;
-}
-
-.responsive-table thead th {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 2;
-  background-color: var(--bg-subtle);
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.responsive-table tbody td,
-.responsive-table tbody th {
-  padding: 15px 16px;
-  border-bottom: 1px solid var(--border-hairline);
-  vertical-align: top;
-  font-size: 0.93rem;
-  line-height: 1.6;
-}
-
-.responsive-table tbody tr:last-child td,
-.responsive-table tbody tr:last-child th {
-  border-bottom: none;
-}
-
-@container (width < 660px) {
-  .responsive-table,
-  .responsive-table thead,
-  .responsive-table tbody,
-  .responsive-table tr,
-  .responsive-table th,
-  .responsive-table td {
-    display: block;
-  }
-
-  .responsive-table thead {
-    display: none;
-  }
-
-  .responsive-table tbody tr {
-    padding: 16px;
-    border-bottom: 1px solid var(--border-hairline);
-  }
-
-  .responsive-table tbody th,
-  .responsive-table tbody td {
-    padding: 4px 0;
-    border: none;
-  }
-
-  .responsive-table tbody td[data-label]::before {
-    content: attr(data-label) ": ";
-    font-weight: 600;
-    color: var(--text-muted);
-    font-size: 0.82rem;
-  }
 }
