@@ -1,4 +1,4 @@
-// Общие типы данных для всего сайта «Далиль Архив»
+// Типы данных для аудита канала habibi_ummah
 
 export type AuditCategory =
   | 'sahih-conflict'      // Прямое противоречие Корану и Сахихам
@@ -25,7 +25,7 @@ export interface PrimarySourceQuote {
 
 export interface AuditCase {
   id: number;
-  shortNavTitle: string;  // Короткое название для быстрого оглавления
+  shortNavTitle: string;
   category: AuditCategory;
   severity: 'critical' | 'high' | 'medium';
   title: string;
@@ -44,72 +44,4 @@ export interface KhilafNote {
   summary: string;
   sahihRef: string;
   sahihUrl: string;
-}
-
-export interface DisputeDebate {
-  id: number;
-  title: string;
-  videoLabel: string;
-  timestamp: string;
-  youtubeUrl: string;
-  salafiView: string;
-  hostChallenge: string;
-  ashariReply: string;
-  verdict: string;
-}
-
-export interface FactcheckRow {
-  source: string;
-  citedBy: string;
-  verdictType: 'confirmed' | 'nuance' | 'context' | 'disputed' | 'weak';
-  verdictLabel: string;
-  explanation: string;
-}
-
-export interface GlossaryItem {
-  term: string;
-  arabic: string;
-  definition: string;
-}
-
-export interface VideoTimelineItem {
-  videoPart: 1 | 2;
-  timestamp: string;
-  youtubeUrl: string;
-  topic: string;
-  summary: string;
-}
-
-export interface QuranCatalogItem {
-  ref: string;
-  suraName: string;
-  quote: string;
-  arabic: string;
-  videoRef: string;
-  purpose: string;
-  url: string;
-}
-
-// В каталоге хадисов допускаются ИСКЛЮЧИТЕЛЬНО 100% Сахих хадисы из Бухари и Муслима
-export interface HadithCatalogItem {
-  id: number;
-  title: string;
-  collection: string;
-  collectionType: 'both' | 'bukhari' | 'muslim';
-  arabic: string;
-  translation: string;
-  url: string;
-  videoRef: string;
-  gradeLabel: string;
-}
-
-export interface ScholarCatalogItem {
-  name: string;
-  deathYear: string;
-  group: 'salaf' | 'ashari';
-  book: string;
-  summary: string;
-  videoRef: string;
-  status: 'confirmed' | 'nuance' | 'disputed';
-  statusLabel: string;
 }

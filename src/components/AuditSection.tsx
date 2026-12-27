@@ -432,7 +432,7 @@ export function AuditSection({ onOpenRebuttals }: AuditSectionProps) {
                 <article
                   key={item.id}
                   id={`case-${item.id}`}
-                  className={`scroll-mt-24 overflow-hidden rounded-[28px] border border-[var(--border-hairline)] bg-[var(--bg-card)] transition-all hover:border-[var(--border-gold)] ${
+                  className={`scroll-mt-6 overflow-hidden rounded-[28px] border border-[var(--border-hairline)] bg-[var(--bg-card)] transition-all hover:border-[var(--border-gold)] ${
                     isHighlighted ? 'case-highlight' : ''
                   }`}
                 >
@@ -636,7 +636,7 @@ export function AuditSection({ onOpenRebuttals }: AuditSectionProps) {
           {/* Липкое быстрое оглавление всех 18 кейсов (для десктопа xl) */}
           <aside
             aria-label="Быстрое оглавление кейсов"
-            className="sticky top-22 hidden max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-[26px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 xl:block"
+            className="sticky top-6 hidden max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-[26px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 xl:block"
           >
             <div className="mb-3 flex items-center gap-2 border-b border-[var(--border-hairline)] pb-2.5 text-xs font-bold uppercase tracking-wide text-[var(--accent-gold)]">
               <ListTree className="h-4 w-4" />
