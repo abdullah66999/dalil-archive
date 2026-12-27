@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Базовая схема поддерживает обе темы, а скрипт ниже включает тёмную по умолчанию без моргания -->
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem('dalil-color-scheme');
+        const active = saved || 'dark';
+        document.querySelector('meta[name="color-scheme"]').content = active;
+        document.documentElement.dataset.theme = active;
+      } catch (_) {
+        document.querySelector('meta[name="color-scheme"]').content = 'dark';
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <title>Аудит канала habibi_ummah: 100% Сахих первоисточники</title>
+    <meta
+      name="description"
+      content="Полный аудит канала habibi_ummah (2 053 поста): 18 кейсов с кликабельными постами, арабскими оригиналами и переводами из Корана, Бухари и Муслима."
+    />
+    <!-- Подключаем каллиграфический шрифт Amiri для безупречного чтения арабских аятов и хадисов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-wI6oYVId.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ex2eAV_Z.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
