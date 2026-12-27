@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* Переключение светлой и тёмной темы через data-theme и meta color-scheme */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light dark;
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", "Geeza Pro", serif;
+
+  /* Комфортный масштаб текста для режима чтения (управляется кнопками A- / A+) */
+  --reader-body: 0.96rem;
+  --reader-arabic: 1.45rem;
+
+  /* Высококонтрастные семантические токены Apple iOS HIG */
+  --bg-page: light-dark(#f2f2f7, #0a0b0f);
+  --bg-elevated: light-dark(rgba(255, 255, 255, 0.86), rgba(20, 22, 29, 0.82));
+  --bg-card: light-dark(#ffffff, #14171f);
+  --bg-subtle: light-dark(#f5f6fa, #1b1f29);
+  --bg-arabic: light-dark(#fdfaf2, #181611);
+
+  --text-primary: light-dark(#0f1218, #f5f6fa);
+  --text-secondary: light-dark(#3b4252, #c1c7d6);
+  --text-muted: light-dark(#646d80, #8891a5);
+
+  --border-hairline: light-dark(rgba(15, 23, 42, 0.09), rgba(255, 255, 255, 0.1));
+  --border-gold: light-dark(rgba(170, 120, 28, 0.3), rgba(226, 184, 87, 0.28));
+
+  --accent-gold: light-dark(#8f6110, #e5be63);
+  --accent-gold-bg: light-dark(rgba(170, 120, 28, 0.11), rgba(229, 190, 99, 0.13));
+  --accent-emerald: light-dark(#0c6e4b, #34d399);
+  --accent-red: light-dark(#b91c1c, #ff6b6b);
+  --accent-amber: light-dark(#9a3412, #fbbf24);
+  --accent-blue: light-dark(#0066cc, #60a5fa);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+/* Увеличенный и максимальный режимы чтения в духе Apple Books */
+:root[data-font-size="large"] {
+  --reader-body: 1.07rem;
+  --reader-arabic: 1.7rem;
+}
+
+:root[data-font-size="xl"] {
+  --reader-body: 1.18rem;
+  --reader-arabic: 1.95rem;
+}
+
+html {
+  font-family: var(--font-apple);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Мягкое атмосферное свечение фона */
+.hero-glow {
+  background: radial-gradient(
+      920px circle at 12% -4%,
+      light-dark(rgba(170, 120, 28, 0.08), rgba(229, 190, 99, 0.1)),
+      transparent 58%
+    ),
+    radial-gradient(
+      720px circle at 88% 6%,
+      light-dark(rgba(12, 110, 75, 0.06), rgba(52, 211, 153, 0.07)),
+      transparent 55%
+    );
+}
+
+/* Стеклянный блюр в стиле iOS */
+.ios-glass {
+  background-color: var(--bg-elevated);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-color: var(--border-hairline);
+}
+
+/* Комфортный текст для чтения длинных разборов */
+.reader-prose {
+  font-size: var(--reader-body);
+  line-height: 1.75;
+}
+
+/* Арабский текст Корана и хадисов с идеальным межстрочным интервалом для огласовок */
+.arabic-text {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  font-size: var(--reader-arabic);
+  line-height: 2.25;
+  letter-spacing: 0;
+}
+
+/* Подсветка карточки при быстром переходе из оглавления или таблицы */
+@keyframes gold-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 190, 99, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(229, 190, 99, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 190, 99, 0);
+  }
+}
+
+.case-highlight {
+  border-color: var(--accent-gold) !important;
+  animation: gold-pulse 1.4s ease-out;
+}
+
+/* Нативный модальный диалог (Modern Web Guidance) */
+dialog.ios-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 28px;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  max-width: min(760px, calc(100vw - 24px));
+  max-height: min(88dvh, 900px);
+  width: 100%;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48);
+}
+
+dialog.ios-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.ios-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Индикатор активной вкладки (не только цветом, WCAG 1.4.1) */
+[role="tab"][aria-selected="true"] {
+  position: relative;
+}
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  border-block-end: 2px solid var(--accent-gold);
+  border-radius: 999px;
+}
+
+/* Адаптивная семантическая таблица с container queries (Modern Web Guidance) */
+.responsive-table-wrap {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 24px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-card);
+}
+
+.responsive-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.responsive-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.responsive-table tbody td,
+.responsive-table tbody th {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.responsive-table tbody tr:last-child td,
+.responsive-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+@container (width < 660px) {
+  .responsive-table,
+  .responsive-table thead,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table th,
+  .responsive-table td {
+    display: block;
+  }
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table tbody tr {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .responsive-table tbody th,
+  .responsive-table tbody td {
+    padding: 4px 0;
+    border: none;
+  }
+
+  .responsive-table tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+}
